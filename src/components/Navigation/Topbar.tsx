@@ -17,6 +17,7 @@ import {
 import { AuthContext } from 'contexts/auth';
 import { error } from 'logging';
 import { fetchApi } from 'utils';
+import { clearCsrfToken } from 'csrf';
 import { useIsMobile, useLogInLink } from 'hooks';
 import type { SetState } from 'types';
 import GuildSelector from 'components/GuildSelector';
@@ -42,6 +43,7 @@ const Topbar: React.FC<Props> = ({ setSidebarOpen }) => {
         path: '/auth/logout',
         method: 'POST',
       });
+      clearCsrfToken();
       await refetchUser();
     } catch (err) {
       error('Error:', err);

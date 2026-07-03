@@ -1,6 +1,8 @@
 import humanizeDurationUtil from 'pretty-ms';
 import { parseDate } from 'chrono-node';
 import { Guild, Role, Member, Channel, ChannelType, MessagePartType, MessagePart, Falsy } from 'types';
+import { ensureCsrfToken } from 'csrf';
+import { error } from 'logging';
 
 export function getCookie(name: string): string | null {
   const cookies = document.cookie.split(/;\s*/);
@@ -25,9 +27,12 @@ export async function fetchApi<T = unknown>({
   const headers: RequestInit['headers'] = {
     'Content-Type': 'application/json',
   };
-  const csrfToken = getCookie('csrf');
-  if (csrfToken) {
+  try {
+    const csrfToken = await ensureCsrfToken();
     headers['x-csrf-token'] = csrfToken;
+  } catch (err) {
+    // This will happen when they're not logged in
+    error('Error fetching CSRF token:', err);
   }
   const res = await fetch(url.href, {
     method,
