@@ -36,9 +36,17 @@ const Navigation: React.FC<Props> = ({ children }) => {
     };
     async function logIn() {
       try {
+        const { token: csrfToken } = await fetchApi<{ token: string }>({
+          path: '/auth/login/csrf',
+          method: 'POST',
+        });
         await fetchApi({
           path: '/auth/login',
           method: 'POST',
+          headers: {
+            'x-csrf-token': csrfToken,
+            'Content-Type': 'application/json',
+          },
           body: JSON.stringify(data),
         });
         navigate(redirectPath || window.location.pathname, { replace: true });

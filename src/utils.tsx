@@ -1,7 +1,13 @@
 import humanizeDurationUtil from 'pretty-ms';
 import { parseDate } from 'chrono-node';
 import { Guild, Role, Member, Channel, ChannelType, MessagePartType, MessagePart, Falsy } from 'types';
-import { AlertType, useAlert } from 'alerts';
+
+export function getCookie(name: string): string | null {
+  const cookies = document.cookie.split(/;\s*/);
+  const cookie = cookies.find(cookie => cookie.trim().startsWith(`${name}=`));
+  if (!cookie) return null;
+  return decodeURIComponent(cookie.slice(cookie.indexOf('=') + 1));
+}
 
 export async function fetchApi<T = unknown>({
   path,
@@ -16,11 +22,16 @@ export async function fetchApi<T = unknown>({
   queryParams.forEach(([key, value]) => {
     url.searchParams.append(key, value);
   });
+  const headers: RequestInit['headers'] = {
+    'Content-Type': 'application/json',
+  };
+  const csrfToken = getCookie('csrf');
+  if (csrfToken) {
+    headers['x-csrf-token'] = csrfToken;
+  }
   const res = await fetch(url.href, {
     method,
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers,
     credentials: 'include',
     ...rest,
   });
