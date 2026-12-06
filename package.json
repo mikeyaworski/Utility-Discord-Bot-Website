@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "lint": "oxlint",
-    "test": "npm run lint && tsc",
+    "test": "pnpm lint && tsc",
     "dev": "vite --host",
     "start": "vite",
     "build": "vite build",
@@ -72,15 +72,10 @@
     "@types/react-mentions": "^4.1.6",
     "@types/react-resizable": "^3.0.3",
     "@vitejs/plugin-react": "^4.7.0",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.94.0",
     "typescript": "^5.1.6",
     "vite": "^6.4.6",
     "vite-tsconfig-paths": "^4.0.7"
   },
-  "overrides": {
-    "katex": "$katex",
-    "linkify-it": "^5.0.2",
-    "@babel/runtime": "^7.29.0",
-    "ws": "^8.23.1"
-  }
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

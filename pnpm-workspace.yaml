@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  fsevents: true
+
+overrides:
+  katex: $katex
+  linkify-it: ^5.0.2
+  "@babel/runtime": ^7.29.0
+  ws: ^8.23.1
