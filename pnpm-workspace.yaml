@@ -1,0 +1,13 @@
+# Only install package versions that have been published for at least 14 days
+minimumReleaseAge: 20160
+
+allowBuilds:
+  esbuild: true
+  fsevents: true
+
+overrides:
+  # Keep in sync with the katex version in package.json (rehype-katex otherwise pulls in its own older copy)
+  katex: ^0.19.1
+  linkify-it: ^5.0.2
+  "@babel/runtime": ^7.29.0
+  ws: ^8.23.0
