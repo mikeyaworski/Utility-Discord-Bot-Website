@@ -112,7 +112,7 @@ const ModalInputs: React.FC<Props> = ({
                   {...params}
                   label="Time"
                   variant="outlined"
-                  placeholder={'"5 mins" or "Friday at 2pm"'}
+                  placeholder='"5 mins" or "Friday at 2pm"'
                   error={hasTimeError}
                 />
               )}
@@ -140,7 +140,7 @@ const ModalInputs: React.FC<Props> = ({
             </IconButton>
           </Tooltip>
         </Box>
-        <Tooltip title={'Interval to send reminder on repeat. Examples: "24 hours" or "8640000"'}>
+        <Tooltip title='Interval to send reminder on repeat. Examples: "24 hours" or "8640000"'>
           <TextField
             value={intervalInput}
             onChange={e => {
